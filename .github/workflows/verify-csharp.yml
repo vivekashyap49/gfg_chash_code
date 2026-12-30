@@ -18,14 +18,98 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
-      - name: Compile every standalone C# file and test Input Output samples
+      - name: Compile each C# solution and run sample checks
         shell: bash
         run: |
           set -euo pipefail
 
           while IFS= read -r file; do
             temp_dir="$(mktemp -d)"
-            cp "$file" "$temp_dir/Program.cs"
+
+            # This GFG problem is function-based and intentionally has no Main().
+            if [[ "$file" == "./Data Types/LearningToBePrecise.cs" ]]; then
+              cp "$file" "$temp_dir/Solution.cs"
+              cat > "$temp_dir/Program.cs" <<'EOF'
+          using System;
+
+          class Program
+          {
+              static void Main(string[] args)
+              {
+                  Solution solution = new Solution();
+                  solution.precise(5.43f, 2.653f);
+                  solution.precise(10.0f, 3.0f);
+              }
+          }
+          EOF
+              expected_output=$'2.047\n3.333'
+              run_sample="true"
+              sample_input=""
+            else
+              cp "$file" "$temp_dir/Program.cs"
+              expected_output=""
+              run_sample="false"
+              sample_input=""
+
+              case "$file" in
+                "./Input Output/StartCoding.cs")
+                  run_sample="true"
+                  expected_output="Hello World"
+                  ;;
+                "./Input Output/LearnToComment.cs")
+                  run_sample="true"
+                  sample_input=$'5\n6\n15\n'
+                  expected_output=$'5\n15'
+                  ;;
+                "./Input Output/PrintWithSpace.cs")
+                  run_sample="true"
+                  sample_input=$'Hello\nWorld\n'
+                  expected_output="Hello World"
+                  ;;
+                "./Input Output/PrintWithQuotes.cs")
+                  run_sample="true"
+                  expected_output='"GeeksForGeeks"'
+                  ;;
+                "./Input Output/PrintWithSeparator.cs")
+                  run_sample="true"
+                  sample_input=$'Hello\nWorld\n@\n'
+                  expected_output="Hello@World"
+                  ;;
+                "./Input Output/PrintWithNewLine.cs")
+                  run_sample="true"
+                  expected_output=$'Geeks\nfor\nGeeks'
+                  ;;
+                "./Input Output/TakingInput.cs")
+                  run_sample="true"
+                  sample_input=$'Hello World\n20\n5.5\n'
+                  expected_output=$'Hello World\n20\n5'
+                  ;;
+                "./Input Output/InputLine.cs")
+                  run_sample="true"
+                  sample_input=$'hello world\n'
+                  expected_output="hello world"
+                  ;;
+                "./Input Output/InputBooleanValue.cs")
+                  run_sample="true"
+                  sample_input=$'true\n'
+                  expected_output="1"
+                  ;;
+                "./Data Types/DataTypes.cs")
+                  run_sample="true"
+                  expected_output="Verified"
+                  ;;
+                "./Data Types/TypeConversion.cs")
+                  run_sample="true"
+                  sample_input=$'10.23\n'
+                  expected_output="10"
+                  ;;
+                "./Data Types/ScientificFormat.cs")
+                  run_sample="true"
+                  sample_input=$'5.43\n'
+                  expected_output="5.4300e+00"
+                  ;;
+              esac
+            fi
 
             cat > "$temp_dir/Check.csproj" <<'EOF'
           <Project Sdk="Microsoft.NET.Sdk">
@@ -39,55 +123,6 @@ jobs:
           EOF
 
             dotnet build "$temp_dir/Check.csproj" --configuration Release --nologo
-
-            sample_input=""
-            expected_output=""
-            run_sample="false"
-
-            case "$file" in
-              "./Input Output/StartCoding.cs")
-                run_sample="true"
-                expected_output="Hello World"
-                ;;
-              "./Input Output/LearnToComment.cs")
-                run_sample="true"
-                sample_input=$'5\n6\n15\n'
-                expected_output=$'5\n15'
-                ;;
-              "./Input Output/PrintWithSpace.cs")
-                run_sample="true"
-                sample_input=$'Hello\nWorld\n'
-                expected_output="Hello World"
-                ;;
-              "./Input Output/PrintWithQuotes.cs")
-                run_sample="true"
-                expected_output='"GeeksForGeeks"'
-                ;;
-              "./Input Output/PrintWithSeparator.cs")
-                run_sample="true"
-                sample_input=$'Hello\nWorld\n@\n'
-                expected_output="Hello@World"
-                ;;
-              "./Input Output/PrintWithNewLine.cs")
-                run_sample="true"
-                expected_output=$'Geeks\nfor\nGeeks'
-                ;;
-              "./Input Output/TakingInput.cs")
-                run_sample="true"
-                sample_input=$'Hello World\n20\n5.5\n'
-                expected_output=$'Hello World\n20\n5'
-                ;;
-              "./Input Output/InputLine.cs")
-                run_sample="true"
-                sample_input=$'hello world\n'
-                expected_output="hello world"
-                ;;
-              "./Input Output/InputBooleanValue.cs")
-                run_sample="true"
-                sample_input=$'true\n'
-                expected_output="1"
-                ;;
-            esac
 
             if [[ "$run_sample" == "true" ]]; then
               actual_output="$(printf '%b' "$sample_input" | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"

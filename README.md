@@ -2,14 +2,14 @@
 
 Target: [GeeksforGeeks — C Sharp Programming](https://www.geeksforgeeks.org/explore/csharp-programming).
 
-The supplied screenshots identify **96 problems across 12 topics**. Solutions are being added one topic folder at a time, in the same order as the GFG Explore page.
+The supplied screenshots identify **96 exact problems across 12 topics**. Work is completed one topic folder at a time, in the same order as the GFG Explore page. No extra practice questions are included in the 96-question target.
 
 ## Topic-wise progress
 
 | GFG topic | Problems | Status |
 |---|---:|---|
 | [Input Output](Input%20Output/README.md) | 9 | **9/9 added** |
-| Data Types | 4 | Pending |
+| [Data Types](Data%20Types/README.md) | 4 | **4/4 added** |
 | Operators | 11 | Pending |
 | Conditional Statement | 9 | Pending |
 | Loops | 8 | Pending |
@@ -20,22 +20,26 @@ The supplied screenshots identify **96 problems across 12 topics**. Solutions ar
 | Advanced Topics | 5 | Pending |
 | DSA | 15 | Pending |
 | BigInteger | 4 | Pending |
-| **Total** | **96** | **9/96 added** |
+| **Total** | **96** | **13/96 added** |
 
 ## Coding standard
 
-- Beginner-friendly C# with clear variable names and comments.
-- One independent `.cs` file per GFG problem.
-- Exact GFG problem link, task summary, sample and complexity notes.
-- Standard input/output only; no extra prompts.
-- Each file is intended to be run independently.
+- Beginner-friendly C# with clear variable names and useful comments.
+- One .cs file per exact GFG problem.
+- Original GFG link, problem requirement, sample input/output, and complexity notes.
+- Standard input/output only for complete-program questions; no unnecessary prompts.
+- Preserve GFG class/method signatures for function-based questions.
+- Compile and sample-test each completed topic folder before moving on.
 
-## Legacy files from the initial provisional batch
+## Provisional solution audit
 
-The earlier `Basics`, `Conditionals`, and `Maths` files are not counted toward the 96-question track until they are checked against the screenshot list. They will be moved, corrected or removed during the relevant topic audit. No extra problem is counted as part of the track.
+The earlier 10 provisional solutions were compared against the exact 96-question screenshot list. Only **Swap Two Numbers** and **Vowel or Not** match. The other eight are outside the list and are excluded. The two matching questions will be recreated in their correct topic folders when those folders are processed.
+
+See [the full provisional audit](PROVISIONAL_AUDIT.md).
 
 ## Verification
 
-A GitHub Actions workflow compiles each standalone C# file separately and runs sample checks for the completed Input Output folder.
+GitHub Actions compiles each standalone C# file separately and runs sample checks. Function-based GFG solutions are compiled and tested through temporary local drivers, without adding a non-GFG Main() to the submission file.
 
-See [Input Output solutions and problem links](Input%20Output/README.md).
+- [Input Output solutions](Input%20Output/README.md)
+- [Data Types solutions](Data%20Types/README.md)
