@@ -433,6 +433,39 @@ jobs:
                 check_extra $'1\n5' $'5'
                 check_extra $'2\n1 2\n3 4' $'1 2\n3 4'
                 ;;
+              "./String/CheckConsonantsAndVowels.cs")
+                check_extra $'thequickbrownfoxjumpsoverthelazydog' $'No'
+                check_extra $'aaaaaa' $'Yes'
+                check_extra $'abab' $'Same'
+                check_extra $'b' $'No'
+                ;;
+              "./String/StringFunctions.cs")
+                check_extra $'hello\nllo' $'hello\n2\nHello\nHELLO'
+                check_extra $' Hello World \ngeek' $'Hello World\n-1\n Hello World \n hELLO wORLD '
+                check_extra $'aBC  def\nBC' $'aBC  def\n1\nABC  Def\nAbc  DEF'
+                ;;
+              "./String/ConvertStringToLowerCase.cs")
+                check_extra $'ABCddE' $'abcdde'
+                check_extra $'LMNOppQQ' $'lmnoppqq'
+                check_extra $'abc' $'abc'
+                ;;
+              "./String/Substring.cs")
+                check_extra $'geeksforgeeks\n0 4' $'geeks'
+                check_extra $'geeks\n2 4' $'eks'
+                check_extra $'cdbkdub\n0 5' $'cdbkdu'
+                check_extra $'abc\n1 1' $'b'
+                ;;
+              "./String/SliceString.cs")
+                check_extra $'Hello' $'ell'
+                check_extra $'World' $'orl'
+                check_extra $'ab' $''
+                check_extra $'a' $''
+                ;;
+              "./String/ConcatenateAndReverse.cs")
+                check_extra $'Geeks\nforGeeks' $'skeeGrofskeeG'
+                check_extra $'Practice\nGeeks' $'skeeGecitcarP'
+                check_extra $'a\nb' $'ba'
+                ;;
             esac
 
             rm -rf "$temp_dir"
