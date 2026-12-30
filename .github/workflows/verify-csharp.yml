@@ -261,8 +261,7 @@ jobs:
                 ;;
               "./Conditional Statement/IfStatement.cs")
                 check_extra '10' 'Number'
-                check_extra '101' 'Big
-Number'
+                check_extra '101' $'Big\nNumber'
                 check_extra '100' 'Number'
                 ;;
               "./Conditional Statement/VowelOrNot.cs")
