@@ -321,6 +321,50 @@ jobs:
                 check_extra '3 5 2' '-2'
                 check_extra '3 5 4' 'Invalid Input'
                 ;;
+              "./Loops/WhileLoop.cs")
+                check_extra $'3' $'0 1 2 3'
+                check_extra $'5' $'0 1 2 3 4 5'
+                check_extra $'0' $'0'
+                ;;
+              "./Loops/ForLoop.cs")
+                check_extra $'2' $'2 4'
+                check_extra $'6' $'2 4 6 8 10 12'
+                check_extra $'1' $'2'
+                ;;
+              "./Loops/ForEachLoop.cs")
+                check_extra $'1 2 3 4 5' $'1\n2\n3\n4\n5'
+                check_extra $'7' $'7'
+                check_extra $'0 -2 9' $'0\n-2\n9'
+                ;;
+              "./Loops/BreakAndContinue.cs")
+                check_extra $'15' $'1 2 4 5'
+                check_extra $'20' $'1 2 4 5'
+                check_extra $'3' $'1 2'
+                check_extra $'1' $'1'
+                ;;
+              "./Loops/PrintGFGNTimes.cs")
+                check_extra $'5' $'GFG GFG GFG GFG GFG'
+                check_extra $'3' $'GFG GFG GFG'
+                check_extra $'1' $'GFG'
+                ;;
+              "./Loops/BinaryToDecimal.cs")
+                check_extra $'111' $'7'
+                check_extra $'1010' $'10'
+                check_extra $'100001' $'33'
+                check_extra $'0000' $'0'
+                check_extra $'000101' $'5'
+                check_extra $'10001000' $'136'
+                ;;
+              "./Loops/PrintAlphabets.cs")
+                check_extra $'a z' $'a b c d e f g h i j k l m n o p q r s t u v w x y z '
+                check_extra $'h u' $'h i j k l m n o p q r s t u '
+                check_extra $'z z' $'z '
+                ;;
+              "./Loops/MultiplicationTable.cs")
+                check_extra $'9' $'9 18 27 36 45 54 63 72 81 90'
+                check_extra $'5' $'5 10 15 20 25 30 35 40 45 50'
+                check_extra $'1' $'1 2 3 4 5 6 7 8 9 10'
+                ;;
             esac
 
             rm -rf "$temp_dir"

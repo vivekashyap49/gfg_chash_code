@@ -12,7 +12,7 @@ The supplied screenshots identify **96 exact problems across 12 topics**. Work i
 | [Data Types](Data%20Types/README.md) | 4 | **4/4 added** |
 | [Operators](Operators/README.md) | 11 | **11/11 added** |
 | [Conditional Statement](Conditional%20Statement/README.md) | 9 | **9/9 added** |
-| Loops | 8 | Pending |
+| [Loops](Loops/README.md) | 8 | **8/8 added** |
 | Methods | 6 | Pending |
 | Arrays | 7 | Pending |
 | String | 6 | Pending |
@@ -20,11 +20,11 @@ The supplied screenshots identify **96 exact problems across 12 topics**. Work i
 | Advanced Topics | 5 | Pending |
 | DSA | 15 | Pending |
 | BigInteger | 4 | Pending |
-| **Total** | **96** | **33/96 added** |
+| **Total** | **96** | **41/96 added** |
 
 ## Coding standard
 
-- Beginner-friendly C# with clear variable names and useful comments.
+- Beginner-friendly C# with clear variable names and minimal comments.
 - One .cs file per exact GFG problem.
 - Original GFG link, problem requirement, sample input/output, and complexity notes.
 - Standard input/output only for complete-program questions; no unnecessary prompts.
@@ -46,3 +46,5 @@ GitHub Actions compiles each standalone C# file separately and runs sample check
 
 - [Operators solutions](Operators/README.md)
 - [Conditional Statement solutions](Conditional%20Statement/README.md)
+
+- [Loops solutions](Loops/README.md)
