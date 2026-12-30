@@ -397,6 +397,42 @@ jobs:
                 check_extra $'7' $'7'
                 check_extra $'1000' $'1'
                 ;;
+              "./Arrays/SizeOfArray.cs")
+                check_extra $'1 2 3 4' $'4'
+                check_extra $'7' $'1'
+                check_extra $'' $'0'
+                ;;
+              "./Arrays/ArrayOrListTraversal.cs")
+                check_extra $'54 43 2 1 5' $'54 43 2 1 5'
+                check_extra $'324 5 2 2' $'324 5 2 2'
+                check_extra $'7' $'7'
+                ;;
+              "./Arrays/SumOfArray.cs")
+                check_extra $'1 2 3 4' $'10'
+                check_extra $'1 3 3' $'7'
+                check_extra $'-3 3 0' $'0'
+                check_extra $'5' $'5'
+                ;;
+              "./Arrays/ArrayEndInsert.cs")
+                check_extra $'1 2 3 4 5\n90' $'1 2 3 4 5 90'
+                check_extra $'1 2 3\n50' $'1 2 3 50'
+                check_extra $'0\n0' $'0 0'
+                ;;
+              "./Arrays/DecrementArrayValuesBy1.cs")
+                check_extra $'54 43 2 1 5' $'53 42 1 0 4'
+                check_extra $'324 5 2 2' $'323 4 1 1'
+                check_extra $'0 -1' $'-1 -2'
+                ;;
+              "./Arrays/ArrayReverseTraversal.cs")
+                check_extra $'54 43 2 1 5' $'5 1 2 43 54'
+                check_extra $'324 5 2 2' $'2 2 5 324'
+                check_extra $'7' $'7'
+                ;;
+              "./Arrays/MatrixTraversal.cs")
+                check_extra $'3\n1 2 3\n4 5 6\n7 8 9' $'1 2 3\n4 5 6\n7 8 9'
+                check_extra $'1\n5' $'5'
+                check_extra $'2\n1 2\n3 4' $'1 2\n3 4'
+                ;;
             esac
 
             rm -rf "$temp_dir"
