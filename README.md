@@ -1,30 +1,41 @@
 # GFG C# Problem Solving
 
-Target: [GFG C# Explore](https://www.geeksforgeeks.org/explore/csharp-programming).
+Target: [GeeksforGeeks — C Sharp Programming](https://www.geeksforgeeks.org/explore/csharp-programming).
 
-## Coverage status
+The supplied screenshots identify **96 problems across 12 topics**. Solutions are being added one topic folder at a time, in the same order as the GFG Explore page.
 
-**Incomplete.** The Explore page did not expose its dynamic problem list. This first batch contains 10 problems linked from GFG's [Basic Programming Problems](https://www.geeksforgeeks.org/computer-science-fundamentals/basic-programming-problems/). Their membership in the C# Explore track and the exact judge templates have not been verified. Do not count them as confirmed track coverage yet.
+## Topic-wise progress
 
-## Topic-wise solutions
+| GFG topic | Problems | Status |
+|---|---:|---|
+| [Input Output](Input%20Output/README.md) | 9 | **9/9 added** |
+| Data Types | 4 | Pending |
+| Operators | 11 | Pending |
+| Conditional Statement | 9 | Pending |
+| Loops | 8 | Pending |
+| Methods | 6 | Pending |
+| Arrays | 7 | Pending |
+| String | 6 | Pending |
+| OOP | 12 | Pending |
+| Advanced Topics | 5 | Pending |
+| DSA | 15 | Pending |
+| BigInteger | 4 | Pending |
+| **Total** | **96** | **9/96 added** |
 
-- [Conditionals/OddOrEven.cs](Conditionals/OddOrEven.cs) — [GFG problem](https://www.geeksforgeeks.org/problems/odd-or-even3618/1)
-- [Basics/SwapTwoNumbers.cs](Basics/SwapTwoNumbers.cs) — [GFG problem](https://www.geeksforgeeks.org/problems/swap-the-numbers/1)
-- [Conditionals/GreatestOfThreeNumbers.cs](Conditionals/GreatestOfThreeNumbers.cs) — [GFG problem](https://www.geeksforgeeks.org/problems/greatest-of-three-numbers2520/1)
-- [Conditionals/VowelOrNot.cs](Conditionals/VowelOrNot.cs) — [GFG problem](https://www.geeksforgeeks.org/problems/vowel-or-not0831/1)
-- [Conditionals/LeapYear.cs](Conditionals/LeapYear.cs) — [GFG problem](https://www.geeksforgeeks.org/problems/leap-year0943/1)
-- [Maths/SumOfDigits.cs](Maths/SumOfDigits.cs) — [GFG problem](https://www.geeksforgeeks.org/problems/sum-of-digits1742/1)
-- [Maths/CountDigitsThatDivide.cs](Maths/CountDigitsThatDivide.cs) — [GFG problem](https://www.geeksforgeeks.org/problems/count-digits5716/1)
-- [Maths/ReverseDigits.cs](Maths/ReverseDigits.cs) — [GFG problem](https://www.geeksforgeeks.org/problems/reverse-digit0316/1)
-- [Maths/PrimeNumber.cs](Maths/PrimeNumber.cs) — [GFG problem](https://www.geeksforgeeks.org/problems/prime-number2314/1)
-- [Maths/GcdOfTwo.cs](Maths/GcdOfTwo.cs) — [GFG problem](https://www.geeksforgeeks.org/problems/gcd-of-two-numbers3459/1)
+## Coding standard
 
-## How to run
+- Beginner-friendly C# with clear variable names and comments.
+- One independent `.cs` file per GFG problem.
+- Exact GFG problem link, task summary, sample and complexity notes.
+- Standard input/output only; no extra prompts.
+- Each file is intended to be run independently.
 
-Each .cs file is an independent, beginner-friendly console program using standard input. With .NET 10 or newer, run one file at a time, for example:
+## Legacy files from the initial provisional batch
 
-```sh
-dotnet run --file Maths/SumOfDigits.cs
-````
+The earlier `Basics`, `Conditionals`, and `Maths` files are not counted toward the 96-question track until they are checked against the screenshot list. They will be moved, corrected or removed during the relevant topic audit. No extra problem is counted as part of the track.
 
-Inputs are on separate lines unless the file says otherwise. The console examples are for local practice; adapt the code to the actual GFG driver signature before submitting. Sample examples were reviewed by inspection; no C# compiler or online judge execution was available for this batch.
+## Verification
+
+A GitHub Actions workflow compiles each standalone C# file separately and runs sample checks for the completed Input Output folder.
+
+See [Input Output solutions and problem links](Input%20Output/README.md).
