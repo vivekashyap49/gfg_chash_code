@@ -16,11 +16,11 @@ The supplied screenshots identify **96 exact problems across 12 topics**. Work i
 | [Methods](Methods/README.md) | 6 | **6/6 added** |
 | [Arrays](Arrays/README.md) | 7 | **7/7 added (1 provisional)** |
 | [String](String/README.md) | 6 | **6/6 added** |
-| OOP | 12 | Pending |
+| [OOP](OOP/README.md) | 12 | **12/12 added (11 provisional)** |
 | Advanced Topics | 5 | Pending |
 | DSA | 15 | Pending |
 | BigInteger | 4 | Pending |
-| **Total** | **96** | **60/96 added (1 provisional in Arrays)** |
+| **Total** | **96** | **72/96 added (12 explicitly provisional)** |
 
 ## Coding standard
 
@@ -54,3 +54,5 @@ GitHub Actions compiles each standalone C# file separately and runs sample check
 - [Arrays solutions](Arrays/README.md)
 
 - [String solutions](String/README.md)
+
+- [OOP solutions](OOP/README.md)
