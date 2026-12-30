@@ -365,6 +365,38 @@ jobs:
                 check_extra $'5' $'5 10 15 20 25 30 35 40 45 50'
                 check_extra $'1' $'1 2 3 4 5 6 7 8 9 10'
                 ;;
+              "./Methods/FunctionWithNoArguments.cs")
+                check_extra $'' $'Hello'
+                ;;
+              "./Methods/FunctionWithReturn.cs")
+                check_extra $'2' $'4'
+                check_extra $'5' $'10'
+                check_extra $'0' $'0'
+                ;;
+              "./Methods/FunctionWithArguments.cs")
+                check_extra $'2 3' $'5'
+                check_extra $'4 8' $'12'
+                check_extra $'0 0' $'0'
+                ;;
+              "./Methods/KthCall.cs")
+                check_extra $'4' $'1 2 3 4'
+                check_extra $'2' $'1 2'
+                check_extra $'1' $'1'
+                ;;
+              "./Methods/DayBeforeNDays.cs")
+                check_extra $'4 3' $'1'
+                check_extra $'2 19' $'4'
+                check_extra $'0 1' $'6'
+                check_extra $'6 7' $'6'
+                check_extra $'0 0' $'0'
+                ;;
+              "./Methods/FirstDigit.cs")
+                check_extra $'123' $'1'
+                check_extra $'976' $'9'
+                check_extra $'0' $'0'
+                check_extra $'7' $'7'
+                check_extra $'1000' $'1'
+                ;;
             esac
 
             rm -rf "$temp_dir"
