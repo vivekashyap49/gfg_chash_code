@@ -259,6 +259,69 @@ jobs:
                 check_extra '1 9' '19'
                 check_extra '12 0' '120'
                 ;;
+              "./Conditional Statement/IfStatement.cs")
+                check_extra '10' 'Number'
+                check_extra '101' 'Big
+Number'
+                check_extra '100' 'Number'
+                ;;
+              "./Conditional Statement/VowelOrNot.cs")
+                check_extra 'a' 'true'
+                check_extra 'Z' 'false'
+                check_extra 'E' 'true'
+                ;;
+              "./Conditional Statement/FindPositiveNegativeOrZero.cs")
+                check_extra '5' 'Positive'
+                check_extra '-3' 'Negative'
+                check_extra '0' 'Zero'
+                ;;
+              "./Conditional Statement/DecisionMaking.cs")
+                check_extra '4 8' 'less'
+                check_extra '8 4' 'greater'
+                check_extra '5 5' 'equal'
+                ;;
+              "./Conditional Statement/CheckStatus.cs")
+                check_extra '1 -1 0' 'true'
+                check_extra '-182 -9121 1' 'true'
+                check_extra '5 3 1' 'false'
+                check_extra '0 -1 0' 'true'
+                check_extra '-1 -2 0' 'false'
+                check_extra '0 0 0' 'false'
+                check_extra '-1 0 1' 'false'
+                check_extra '-1 1 0' 'true'
+                ;;
+              "./Conditional Statement/SwitchStatement.cs")
+                check_extra '10' 'Unknown'
+                check_extra '1' 'One'
+                check_extra '9' 'Nine'
+                check_extra '0' 'Unknown'
+                check_extra '2' 'Two'
+                check_extra '3' 'Three'
+                check_extra '4' 'Four'
+                check_extra '5' 'Five'
+                check_extra '6' 'Six'
+                check_extra '7' 'Seven'
+                check_extra '8' 'Eight'
+                ;;
+              "./Conditional Statement/EvenOddGame.cs")
+                check_extra '9' 'You'
+                check_extra '4' 'Friend'
+                check_extra '1' 'You'
+                check_extra '2' 'Friend'
+                ;;
+              "./Conditional Statement/TheFizzBuzzProgram.cs")
+                check_extra '3' 'Fizz'
+                check_extra '5' 'Buzz'
+                check_extra '15' 'FizzBuzz'
+                check_extra '7' '7'
+                ;;
+              "./Conditional Statement/Calculator.cs")
+                check_extra '1 2 3' '2'
+                check_extra '2 2 2' '0'
+                check_extra '2 3 1' '5'
+                check_extra '3 5 2' '-2'
+                check_extra '3 5 4' 'Invalid Input'
+                ;;
             esac
 
             rm -rf "$temp_dir"
