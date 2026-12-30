@@ -10,7 +10,7 @@ The supplied screenshots identify **96 exact problems across 12 topics**. Work i
 |---|---:|---|
 | [Input Output](Input%20Output/README.md) | 9 | **9/9 added** |
 | [Data Types](Data%20Types/README.md) | 4 | **4/4 added** |
-| Operators | 11 | Pending |
+| [Operators](Operators/README.md) | 11 | **11/11 added** |
 | Conditional Statement | 9 | Pending |
 | Loops | 8 | Pending |
 | Methods | 6 | Pending |
@@ -20,7 +20,7 @@ The supplied screenshots identify **96 exact problems across 12 topics**. Work i
 | Advanced Topics | 5 | Pending |
 | DSA | 15 | Pending |
 | BigInteger | 4 | Pending |
-| **Total** | **96** | **13/96 added** |
+| **Total** | **96** | **24/96 added** |
 
 ## Coding standard
 
@@ -33,7 +33,7 @@ The supplied screenshots identify **96 exact problems across 12 topics**. Work i
 
 ## Provisional solution audit
 
-The earlier 10 provisional solutions were compared against the exact 96-question screenshot list. Only **Swap Two Numbers** and **Vowel or Not** match. The other eight are outside the list and are excluded. The two matching questions will be recreated in their correct topic folders when those folders are processed.
+The earlier 10 provisional solutions were compared against the exact 96-question screenshot list. Only **Swap Two Numbers** and **Vowel or Not** match. The other eight are outside the list and are excluded. Swap Two Numbers has been recreated under Operators; Vowel or Not remains pending under Conditional Statement.
 
 See [the full provisional audit](PROVISIONAL_AUDIT.md).
 
@@ -43,3 +43,5 @@ GitHub Actions compiles each standalone C# file separately and runs sample check
 
 - [Input Output solutions](Input%20Output/README.md)
 - [Data Types solutions](Data%20Types/README.md)
+
+- [Operators solutions](Operators/README.md)

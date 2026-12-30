@@ -108,6 +108,630 @@ jobs:
                   sample_input=$'5.43\n'
                   expected_output="5.4300e+00"
                   ;;
+                "./Operators/ArithmeticOperators.cs")
+                  run_sample="true"
+                  sample_input=
+
+            cat > "$temp_dir/Check.csproj" <<'EOF'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net8.0</TargetFramework>
+              <ImplicitUsings>disable</ImplicitUsings>
+              <Nullable>disable</Nullable>
+            </PropertyGroup>
+          </Project>
+          EOF
+
+            dotnet build "$temp_dir/Check.csproj" --configuration Release --nologo
+
+            if [[ "$run_sample" == "true" ]]; then
+              actual_output="$(printf '%b' "$sample_input" | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "$expected_output" ]]; then
+                echo "Sample test failed: $file"
+                printf 'Expected:\n%s\nActual:\n%s\n' "$expected_output" "$actual_output"
+                exit 1
+              fi
+              echo "Sample test passed: $file"
+            fi
+
+            # Additional second-example and boundary checks.
+            if [[ "$file" == "./Data Types/TypeConversion.cs" ]]; then
+              actual_output="$(printf '19.1\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "19" ]]; then
+                echo "Second Type Conversion example failed"
+                exit 1
+              fi
+              echo "Second Type Conversion example passed"
+            fi
+
+            if [[ "$file" == "./Data Types/ScientificFormat.cs" ]]; then
+              actual_output="$(printf '100\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "1.0000e+02" ]]; then
+                echo "Scientific Format upper-bound check failed"
+                printf 'Actual: %s\n' "$actual_output"
+                exit 1
+              fi
+              echo "Scientific Format upper-bound check passed"
+            fi
+
+            # Additional Operators examples and boundary cases.
+            check_extra() {
+              local actual
+              actual="$(printf '%s\n' "$1" | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual" != "$2" ]]; then
+                printf 'Extra test failed: %s\nInput: %s\nExpected: %s\nActual: %s\n' "$file" "$1" "$2" "$actual"
+                exit 1
+              fi
+              echo "Extra test passed: $file ($1)"
+            }
+            case "$file" in
+              "./Operators/ArithmeticOperators.cs")
+                check_extra '3 4' '7 -1 12 0.750 0 3'
+                check_extra '-7 2' '-5 -9 -14 -3.500 -3 -1'
+                ;;
+              "./Operators/LogicalOperators.cs")
+                check_extra 'true true' 'true true false false'
+                ;;
+              "./Operators/BitwiseOperators.cs")
+                check_extra '4 5 6' '0 3 4 -4'
+                ;;
+              "./Operators/BitwiseShiftOperators.cs")
+                check_extra '4 1' '2 8'
+                ;;
+              "./Operators/CompareTwoNumbers.cs")
+                check_extra '2 -9' '1'
+                check_extra '5 5' '0'
+                ;;
+              "./Operators/TypeCastAndDoubleIt.cs")
+                check_extra '12' '24'
+                check_extra '9223372036854775808' '18446744073709551616'
+                ;;
+              "./Operators/LastDigitOfNumber.cs")
+                check_extra '9768' '8'
+                check_extra '-123' '3'
+                ;;
+              "./Operators/APTerm.cs")
+                check_extra '10 10 101' '1010'
+                check_extra '8 -2 1' '8'
+                ;;
+              "./Operators/SwapTwoNumbers.cs")
+                check_extra '6 7' '7 6'
+                ;;
+              "./Operators/EvaluateFormulae.cs")
+                check_extra '5 6 8 9' '10'
+                ;;
+              "./Operators/ConcatenateIntegers.cs")
+                check_extra '1 9' '19'
+                check_extra '12 0' '120'
+                ;;
+            esac
+
+            rm -rf "$temp_dir"
+          done < <(find . -type f -name '*.cs' -not -path './.git/*' | sort)
+1 2\n'
+                  expected_output="3 -1 2 0.500 0 1"
+                  ;;
+                "./Operators/LogicalOperators.cs")
+                  run_sample="true"
+                  sample_input=
+
+            cat > "$temp_dir/Check.csproj" <<'EOF'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net8.0</TargetFramework>
+              <ImplicitUsings>disable</ImplicitUsings>
+              <Nullable>disable</Nullable>
+            </PropertyGroup>
+          </Project>
+          EOF
+
+            dotnet build "$temp_dir/Check.csproj" --configuration Release --nologo
+
+            if [[ "$run_sample" == "true" ]]; then
+              actual_output="$(printf '%b' "$sample_input" | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "$expected_output" ]]; then
+                echo "Sample test failed: $file"
+                printf 'Expected:\n%s\nActual:\n%s\n' "$expected_output" "$actual_output"
+                exit 1
+              fi
+              echo "Sample test passed: $file"
+            fi
+
+            # Additional second-example and boundary checks.
+            if [[ "$file" == "./Data Types/TypeConversion.cs" ]]; then
+              actual_output="$(printf '19.1\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "19" ]]; then
+                echo "Second Type Conversion example failed"
+                exit 1
+              fi
+              echo "Second Type Conversion example passed"
+            fi
+
+            if [[ "$file" == "./Data Types/ScientificFormat.cs" ]]; then
+              actual_output="$(printf '100\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "1.0000e+02" ]]; then
+                echo "Scientific Format upper-bound check failed"
+                printf 'Actual: %s\n' "$actual_output"
+                exit 1
+              fi
+              echo "Scientific Format upper-bound check passed"
+            fi
+
+            rm -rf "$temp_dir"
+          done < <(find . -type f -name '*.cs' -not -path './.git/*' | sort)
+true false\n'
+                  expected_output="false true false true"
+                  ;;
+                "./Operators/BitwiseOperators.cs")
+                  run_sample="true"
+                  sample_input=
+
+            cat > "$temp_dir/Check.csproj" <<'EOF'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net8.0</TargetFramework>
+              <ImplicitUsings>disable</ImplicitUsings>
+              <Nullable>disable</Nullable>
+            </PropertyGroup>
+          </Project>
+          EOF
+
+            dotnet build "$temp_dir/Check.csproj" --configuration Release --nologo
+
+            if [[ "$run_sample" == "true" ]]; then
+              actual_output="$(printf '%b' "$sample_input" | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "$expected_output" ]]; then
+                echo "Sample test failed: $file"
+                printf 'Expected:\n%s\nActual:\n%s\n' "$expected_output" "$actual_output"
+                exit 1
+              fi
+              echo "Sample test passed: $file"
+            fi
+
+            # Additional second-example and boundary checks.
+            if [[ "$file" == "./Data Types/TypeConversion.cs" ]]; then
+              actual_output="$(printf '19.1\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "19" ]]; then
+                echo "Second Type Conversion example failed"
+                exit 1
+              fi
+              echo "Second Type Conversion example passed"
+            fi
+
+            if [[ "$file" == "./Data Types/ScientificFormat.cs" ]]; then
+              actual_output="$(printf '100\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "1.0000e+02" ]]; then
+                echo "Scientific Format upper-bound check failed"
+                printf 'Actual: %s\n' "$actual_output"
+                exit 1
+              fi
+              echo "Scientific Format upper-bound check passed"
+            fi
+
+            rm -rf "$temp_dir"
+          done < <(find . -type f -name '*.cs' -not -path './.git/*' | sort)
+1 2 3\n'
+                  expected_output="0 1 0 -2"
+                  ;;
+                "./Operators/BitwiseShiftOperators.cs")
+                  run_sample="true"
+                  sample_input=
+
+            cat > "$temp_dir/Check.csproj" <<'EOF'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net8.0</TargetFramework>
+              <ImplicitUsings>disable</ImplicitUsings>
+              <Nullable>disable</Nullable>
+            </PropertyGroup>
+          </Project>
+          EOF
+
+            dotnet build "$temp_dir/Check.csproj" --configuration Release --nologo
+
+            if [[ "$run_sample" == "true" ]]; then
+              actual_output="$(printf '%b' "$sample_input" | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "$expected_output" ]]; then
+                echo "Sample test failed: $file"
+                printf 'Expected:\n%s\nActual:\n%s\n' "$expected_output" "$actual_output"
+                exit 1
+              fi
+              echo "Sample test passed: $file"
+            fi
+
+            # Additional second-example and boundary checks.
+            if [[ "$file" == "./Data Types/TypeConversion.cs" ]]; then
+              actual_output="$(printf '19.1\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "19" ]]; then
+                echo "Second Type Conversion example failed"
+                exit 1
+              fi
+              echo "Second Type Conversion example passed"
+            fi
+
+            if [[ "$file" == "./Data Types/ScientificFormat.cs" ]]; then
+              actual_output="$(printf '100\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "1.0000e+02" ]]; then
+                echo "Scientific Format upper-bound check failed"
+                printf 'Actual: %s\n' "$actual_output"
+                exit 1
+              fi
+              echo "Scientific Format upper-bound check passed"
+            fi
+
+            rm -rf "$temp_dir"
+          done < <(find . -type f -name '*.cs' -not -path './.git/*' | sort)
+5 2\n'
+                  expected_output="1 20"
+                  ;;
+                "./Operators/CompareTwoNumbers.cs")
+                  run_sample="true"
+                  sample_input=
+
+            cat > "$temp_dir/Check.csproj" <<'EOF'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net8.0</TargetFramework>
+              <ImplicitUsings>disable</ImplicitUsings>
+              <Nullable>disable</Nullable>
+            </PropertyGroup>
+          </Project>
+          EOF
+
+            dotnet build "$temp_dir/Check.csproj" --configuration Release --nologo
+
+            if [[ "$run_sample" == "true" ]]; then
+              actual_output="$(printf '%b' "$sample_input" | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "$expected_output" ]]; then
+                echo "Sample test failed: $file"
+                printf 'Expected:\n%s\nActual:\n%s\n' "$expected_output" "$actual_output"
+                exit 1
+              fi
+              echo "Sample test passed: $file"
+            fi
+
+            # Additional second-example and boundary checks.
+            if [[ "$file" == "./Data Types/TypeConversion.cs" ]]; then
+              actual_output="$(printf '19.1\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "19" ]]; then
+                echo "Second Type Conversion example failed"
+                exit 1
+              fi
+              echo "Second Type Conversion example passed"
+            fi
+
+            if [[ "$file" == "./Data Types/ScientificFormat.cs" ]]; then
+              actual_output="$(printf '100\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "1.0000e+02" ]]; then
+                echo "Scientific Format upper-bound check failed"
+                printf 'Actual: %s\n' "$actual_output"
+                exit 1
+              fi
+              echo "Scientific Format upper-bound check passed"
+            fi
+
+            rm -rf "$temp_dir"
+          done < <(find . -type f -name '*.cs' -not -path './.git/*' | sort)
+4 6\n'
+                  expected_output="0"
+                  ;;
+                "./Operators/TypeCastAndDoubleIt.cs")
+                  run_sample="true"
+                  sample_input=
+
+            cat > "$temp_dir/Check.csproj" <<'EOF'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net8.0</TargetFramework>
+              <ImplicitUsings>disable</ImplicitUsings>
+              <Nullable>disable</Nullable>
+            </PropertyGroup>
+          </Project>
+          EOF
+
+            dotnet build "$temp_dir/Check.csproj" --configuration Release --nologo
+
+            if [[ "$run_sample" == "true" ]]; then
+              actual_output="$(printf '%b' "$sample_input" | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "$expected_output" ]]; then
+                echo "Sample test failed: $file"
+                printf 'Expected:\n%s\nActual:\n%s\n' "$expected_output" "$actual_output"
+                exit 1
+              fi
+              echo "Sample test passed: $file"
+            fi
+
+            # Additional second-example and boundary checks.
+            if [[ "$file" == "./Data Types/TypeConversion.cs" ]]; then
+              actual_output="$(printf '19.1\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "19" ]]; then
+                echo "Second Type Conversion example failed"
+                exit 1
+              fi
+              echo "Second Type Conversion example passed"
+            fi
+
+            if [[ "$file" == "./Data Types/ScientificFormat.cs" ]]; then
+              actual_output="$(printf '100\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "1.0000e+02" ]]; then
+                echo "Scientific Format upper-bound check failed"
+                printf 'Actual: %s\n' "$actual_output"
+                exit 1
+              fi
+              echo "Scientific Format upper-bound check passed"
+            fi
+
+            rm -rf "$temp_dir"
+          done < <(find . -type f -name '*.cs' -not -path './.git/*' | sort)
+5\n'
+                  expected_output="10"
+                  ;;
+                "./Operators/LastDigitOfNumber.cs")
+                  run_sample="true"
+                  sample_input=
+
+            cat > "$temp_dir/Check.csproj" <<'EOF'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net8.0</TargetFramework>
+              <ImplicitUsings>disable</ImplicitUsings>
+              <Nullable>disable</Nullable>
+            </PropertyGroup>
+          </Project>
+          EOF
+
+            dotnet build "$temp_dir/Check.csproj" --configuration Release --nologo
+
+            if [[ "$run_sample" == "true" ]]; then
+              actual_output="$(printf '%b' "$sample_input" | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "$expected_output" ]]; then
+                echo "Sample test failed: $file"
+                printf 'Expected:\n%s\nActual:\n%s\n' "$expected_output" "$actual_output"
+                exit 1
+              fi
+              echo "Sample test passed: $file"
+            fi
+
+            # Additional second-example and boundary checks.
+            if [[ "$file" == "./Data Types/TypeConversion.cs" ]]; then
+              actual_output="$(printf '19.1\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "19" ]]; then
+                echo "Second Type Conversion example failed"
+                exit 1
+              fi
+              echo "Second Type Conversion example passed"
+            fi
+
+            if [[ "$file" == "./Data Types/ScientificFormat.cs" ]]; then
+              actual_output="$(printf '100\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "1.0000e+02" ]]; then
+                echo "Scientific Format upper-bound check failed"
+                printf 'Actual: %s\n' "$actual_output"
+                exit 1
+              fi
+              echo "Scientific Format upper-bound check passed"
+            fi
+
+            rm -rf "$temp_dir"
+          done < <(find . -type f -name '*.cs' -not -path './.git/*' | sort)
+10\n'
+                  expected_output="0"
+                  ;;
+                "./Operators/APTerm.cs")
+                  run_sample="true"
+                  sample_input=
+
+            cat > "$temp_dir/Check.csproj" <<'EOF'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net8.0</TargetFramework>
+              <ImplicitUsings>disable</ImplicitUsings>
+              <Nullable>disable</Nullable>
+            </PropertyGroup>
+          </Project>
+          EOF
+
+            dotnet build "$temp_dir/Check.csproj" --configuration Release --nologo
+
+            if [[ "$run_sample" == "true" ]]; then
+              actual_output="$(printf '%b' "$sample_input" | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "$expected_output" ]]; then
+                echo "Sample test failed: $file"
+                printf 'Expected:\n%s\nActual:\n%s\n' "$expected_output" "$actual_output"
+                exit 1
+              fi
+              echo "Sample test passed: $file"
+            fi
+
+            # Additional second-example and boundary checks.
+            if [[ "$file" == "./Data Types/TypeConversion.cs" ]]; then
+              actual_output="$(printf '19.1\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "19" ]]; then
+                echo "Second Type Conversion example failed"
+                exit 1
+              fi
+              echo "Second Type Conversion example passed"
+            fi
+
+            if [[ "$file" == "./Data Types/ScientificFormat.cs" ]]; then
+              actual_output="$(printf '100\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "1.0000e+02" ]]; then
+                echo "Scientific Format upper-bound check failed"
+                printf 'Actual: %s\n' "$actual_output"
+                exit 1
+              fi
+              echo "Scientific Format upper-bound check passed"
+            fi
+
+            rm -rf "$temp_dir"
+          done < <(find . -type f -name '*.cs' -not -path './.git/*' | sort)
+5 2 5\n'
+                  expected_output="13"
+                  ;;
+                "./Operators/SwapTwoNumbers.cs")
+                  run_sample="true"
+                  sample_input=
+
+            cat > "$temp_dir/Check.csproj" <<'EOF'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net8.0</TargetFramework>
+              <ImplicitUsings>disable</ImplicitUsings>
+              <Nullable>disable</Nullable>
+            </PropertyGroup>
+          </Project>
+          EOF
+
+            dotnet build "$temp_dir/Check.csproj" --configuration Release --nologo
+
+            if [[ "$run_sample" == "true" ]]; then
+              actual_output="$(printf '%b' "$sample_input" | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "$expected_output" ]]; then
+                echo "Sample test failed: $file"
+                printf 'Expected:\n%s\nActual:\n%s\n' "$expected_output" "$actual_output"
+                exit 1
+              fi
+              echo "Sample test passed: $file"
+            fi
+
+            # Additional second-example and boundary checks.
+            if [[ "$file" == "./Data Types/TypeConversion.cs" ]]; then
+              actual_output="$(printf '19.1\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "19" ]]; then
+                echo "Second Type Conversion example failed"
+                exit 1
+              fi
+              echo "Second Type Conversion example passed"
+            fi
+
+            if [[ "$file" == "./Data Types/ScientificFormat.cs" ]]; then
+              actual_output="$(printf '100\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "1.0000e+02" ]]; then
+                echo "Scientific Format upper-bound check failed"
+                printf 'Actual: %s\n' "$actual_output"
+                exit 1
+              fi
+              echo "Scientific Format upper-bound check passed"
+            fi
+
+            rm -rf "$temp_dir"
+          done < <(find . -type f -name '*.cs' -not -path './.git/*' | sort)
+1 2\n'
+                  expected_output="2 1"
+                  ;;
+                "./Operators/EvaluateFormulae.cs")
+                  run_sample="true"
+                  sample_input=
+
+            cat > "$temp_dir/Check.csproj" <<'EOF'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net8.0</TargetFramework>
+              <ImplicitUsings>disable</ImplicitUsings>
+              <Nullable>disable</Nullable>
+            </PropertyGroup>
+          </Project>
+          EOF
+
+            dotnet build "$temp_dir/Check.csproj" --configuration Release --nologo
+
+            if [[ "$run_sample" == "true" ]]; then
+              actual_output="$(printf '%b' "$sample_input" | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "$expected_output" ]]; then
+                echo "Sample test failed: $file"
+                printf 'Expected:\n%s\nActual:\n%s\n' "$expected_output" "$actual_output"
+                exit 1
+              fi
+              echo "Sample test passed: $file"
+            fi
+
+            # Additional second-example and boundary checks.
+            if [[ "$file" == "./Data Types/TypeConversion.cs" ]]; then
+              actual_output="$(printf '19.1\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "19" ]]; then
+                echo "Second Type Conversion example failed"
+                exit 1
+              fi
+              echo "Second Type Conversion example passed"
+            fi
+
+            if [[ "$file" == "./Data Types/ScientificFormat.cs" ]]; then
+              actual_output="$(printf '100\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "1.0000e+02" ]]; then
+                echo "Scientific Format upper-bound check failed"
+                printf 'Actual: %s\n' "$actual_output"
+                exit 1
+              fi
+              echo "Scientific Format upper-bound check passed"
+            fi
+
+            rm -rf "$temp_dir"
+          done < <(find . -type f -name '*.cs' -not -path './.git/*' | sort)
+10 4 7 9\n'
+                  expected_output="11"
+                  ;;
+                "./Operators/ConcatenateIntegers.cs")
+                  run_sample="true"
+                  sample_input=
+
+            cat > "$temp_dir/Check.csproj" <<'EOF'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net8.0</TargetFramework>
+              <ImplicitUsings>disable</ImplicitUsings>
+              <Nullable>disable</Nullable>
+            </PropertyGroup>
+          </Project>
+          EOF
+
+            dotnet build "$temp_dir/Check.csproj" --configuration Release --nologo
+
+            if [[ "$run_sample" == "true" ]]; then
+              actual_output="$(printf '%b' "$sample_input" | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "$expected_output" ]]; then
+                echo "Sample test failed: $file"
+                printf 'Expected:\n%s\nActual:\n%s\n' "$expected_output" "$actual_output"
+                exit 1
+              fi
+              echo "Sample test passed: $file"
+            fi
+
+            # Additional second-example and boundary checks.
+            if [[ "$file" == "./Data Types/TypeConversion.cs" ]]; then
+              actual_output="$(printf '19.1\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "19" ]]; then
+                echo "Second Type Conversion example failed"
+                exit 1
+              fi
+              echo "Second Type Conversion example passed"
+            fi
+
+            if [[ "$file" == "./Data Types/ScientificFormat.cs" ]]; then
+              actual_output="$(printf '100\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "1.0000e+02" ]]; then
+                echo "Scientific Format upper-bound check failed"
+                printf 'Actual: %s\n' "$actual_output"
+                exit 1
+              fi
+              echo "Scientific Format upper-bound check passed"
+            fi
+
+            rm -rf "$temp_dir"
+          done < <(find . -type f -name '*.cs' -not -path './.git/*' | sort)
+5 6\n'
+                  expected_output="56"
+                  ;;
               esac
             fi
 
