@@ -134,5 +134,25 @@ jobs:
               echo "Sample test passed: $file"
             fi
 
+            # Additional second-example and boundary checks.
+            if [[ "$file" == "./Data Types/TypeConversion.cs" ]]; then
+              actual_output="$(printf '19.1\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "19" ]]; then
+                echo "Second Type Conversion example failed"
+                exit 1
+              fi
+              echo "Second Type Conversion example passed"
+            fi
+
+            if [[ "$file" == "./Data Types/ScientificFormat.cs" ]]; then
+              actual_output="$(printf '100\n' | dotnet "$temp_dir/bin/Release/net8.0/Check.dll")"
+              if [[ "$actual_output" != "1.0000e+02" ]]; then
+                echo "Scientific Format upper-bound check failed"
+                printf 'Actual: %s\n' "$actual_output"
+                exit 1
+              fi
+              echo "Scientific Format upper-bound check passed"
+            fi
+
             rm -rf "$temp_dir"
           done < <(find . -type f -name '*.cs' -not -path './.git/*' | sort)

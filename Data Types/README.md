@@ -67,7 +67,7 @@ Constraints: 1 ≤ a ≤ 100.
 - Time: O(1)
 - Auxiliary space: O(1)
 
-The C# custom format 0.0000e+00 preserves the lowercase exponent marker and the two-digit exponent used in the sample.
+The C# custom format 0.0000e+00 preserves the lowercase exponent marker and the two-digit exponent used in the sample. An additional upper-bound check uses input 100 and expects 1.0000e+02.
 
 ## Running the standalone programs
 
