@@ -516,6 +516,34 @@ jobs:
                 check_extra $'42\nGeeks' $'42\nGeeks'
                 check_extra $'0\nHello World' $'0\nHello World'
                 ;;
+              "./Advanced Topics/LambdaExpression.cs")
+                check_extra $'5' $'25'
+                check_extra $'6' $'36'
+                check_extra $'0' $'0'
+                check_extra $'-4' $'16'
+                ;;
+              "./Advanced Topics/LambdaWithMultipleParameters.cs")
+                check_extra $'3 4' $'7'
+                check_extra $'-5 5' $'0'
+                check_extra $'0 0' $'0'
+                ;;
+              "./Advanced Topics/ExceptionHandling.cs")
+                check_extra $'5 -5' $'-25'
+                check_extra $'5 0' $'0'
+                check_extra $'3 2' $'1'
+                check_extra $'-1 2' $'-3'
+                check_extra $'0 0' $'0'
+                ;;
+              "./Advanced Topics/GenericClassImplementation.cs")
+                check_extra $'42\nGeeks' $'42\nGeeks'
+                check_extra $'0\nHello World' $'0\nHello World'
+                ;;
+              "./Advanced Topics/RegularExpression.cs")
+                check_extra $'abc123\n[0-9]+' $'true'
+                check_extra $'hello\n[0-9]+' $'false'
+                check_extra $'12345\n^[0-9]+$' $'true'
+                check_extra $'abc123\n^[0-9]+$' $'false'
+                ;;
             esac
 
             rm -rf "$temp_dir"

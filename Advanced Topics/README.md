@@ -1,0 +1,13 @@
+# Advanced Topics
+
+| Problem | C# file | Task | Status |
+|---|---|---|---|
+| [Lambda Expression](https://www.geeksforgeeks.org/problems/lambda-expression-in-c/1) | [LambdaExpression.cs](LambdaExpression.cs) | Use a lambda to square n. | Matching problem statement recovered |
+| Lambda with Multiple Parameters | [LambdaWithMultipleParameters.cs](LambdaWithMultipleParameters.cs) | Use a two-parameter lambda to add two numbers (practice assumption). | Provisional — exact statement unavailable |
+| [Exception Handling](https://www.geeksforgeeks.org/problems/c-exception-handling3103/1) | [ExceptionHandling.cs](ExceptionHandling.cs) | Find the minimum of sum, difference, product and floor division; skip division by zero. | Provisional — recent same-title solution uses minimum and floor division; older version asks maximum |
+| Generic Class Implementation | [GenericClassImplementation.cs](GenericClassImplementation.cs) | Store and retrieve values of different types using Box&lt;T&gt; (practice assumption). | Provisional — same title also under OOP; reuse identical solution |
+| Regular Expression | [RegularExpression.cs](RegularExpression.cs) | Read text and a regex pattern; check whether a match exists (practice assumption). | Provisional — exact statement unavailable |
+
+Run files individually. The two-number examples accept whitespace-separated integers (send EOF in an interactive terminal). Generic Class uses an integer followed by a string on the next line. Regular Expression uses text followed by a valid pattern on the next line; this is a local example, not a confirmed GFG contract.
+
+The Lambda Expression task was recovered from a [same-title problem mirror](https://github.com/nilakshichoudhary1234-code/GFG-s/blob/74f4155ef1b7928dc688243f63463380fdb29b29/Difficulty%3A%20Easy/Lambda%20Expression/README.md). For Exception Handling, a [December 26, 2026 mirror](https://github.com/imrajeevnayan/a2z-dsa-sheet/blob/c4fa44294732e44b238471de91a30ae21b7f8a8d/CodeSync/GFG%20160/Exception%20Handling/solution.txt) uses findMin and floor division, unlike an older [maximum-value variant](https://github.com/vivdto/CPP/blob/8729b9f33d5413c8371c80afbcd6287a4c148b9b/Easy/C%2B%2B%20Exception%20Handling/README.md). The C# adaptation assumes the newer semantics and remains provisional. Generic Class Implementation occurs in both OOP and Advanced Topics on the screenshot; the same practice implementation is retained in both folders. The remaining provisional tasks are local exercises for the exact screenshot titles, not asserted to be original GFG specifications. Live C# editor signatures and judge acceptance remain unverified. CI checks local examples only.
