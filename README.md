@@ -39,7 +39,9 @@ See [the full provisional audit](PROVISIONAL_AUDIT.md).
 
 ## Verification
 
-GitHub Actions compiles each standalone C# file separately and runs sample checks. Function-based GFG solutions are compiled and tested through temporary local drivers, without adding a non-GFG Main() to the submission file.
+GitHub Actions compiles each C# file separately and runs local sample checks. Most files include a console driver for practice; LearningToBePrecise uses a temporary test driver. These are not necessarily the live GFG submission templates.
+
+The [96-file baseline CI run](https://github.com/vivekashyap49/gfg_chash_code/actions/runs/52883542454) passed. A subsequent audit strengthens the workflow: it requires exactly 96 C# files and at least one runtime assertion per file. See the latest Actions run for results of any later changes.
 
 - [Input Output solutions](Input%20Output/README.md)
 - [Data Types solutions](Data%20Types/README.md)

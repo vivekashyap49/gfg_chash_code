@@ -23,7 +23,10 @@ jobs:
         run: |
           set -euo pipefail
 
+          total=0
+          checks=0
           while IFS= read -r file; do
+            checked=0
             temp_dir="$(mktemp -d)"
 
             # This GFG problem is function-based and intentionally has no Main().
@@ -186,6 +189,7 @@ jobs:
                 printf 'Expected:\n%s\nActual:\n%s\n' "$expected_output" "$actual_output"
                 exit 1
               fi
+              checked=$((checked + 1))
               echo "Sample test passed: $file"
             fi
 
@@ -217,6 +221,7 @@ jobs:
                 printf 'Extra test failed: %s\nInput: %s\nExpected: %s\nActual: %s\n' "$file" "$1" "$2" "$actual"
                 exit 1
               fi
+              checked=$((checked + 1))
               echo "Extra test passed: $file ($1)"
             }
             case "$file" in
@@ -570,11 +575,13 @@ jobs:
                 check_extra $'0 0 2' $'0 0 2'
                 ;;
               "./DSA/MinPriorityQueueOperations.cs")
+                check_extra $'9\n1 2\n1 4\n1 2\n2\n2\n2\n2\n4\n5' $'2 2 4 -1 true 0'
                 check_extra $'8\n1 10\n1 4\n1 7\n3\n2\n3\n4\n5' $'4 4 7 false 2'
                 check_extra $'8\n3\n1 20\n4\n5\n1 8\n1 12\n2\n3' $'-1 false 1 8 12'
                 check_extra $'6\n1 -2147483648\n1 4\n2\n2\n2\n4' $'-2147483648 4 -1 true'
                 ;;
               "./DSA/MaxPriorityQueueOperations.cs")
+                check_extra $'9\n1 2\n1 4\n1 2\n2\n2\n2\n2\n4\n5' $'4 2 2 -1 true 0'
                 check_extra $'8\n1 10\n1 4\n1 7\n3\n2\n3\n4\n5' $'10 10 7 false 2'
                 check_extra $'8\n3\n1 20\n4\n5\n1 8\n1 12\n2\n3' $'-1 false 1 20 12'
                 check_extra $'6\n1 -2147483648\n1 4\n2\n2\n2\n4' $'4 -2147483648 -1 true'
@@ -637,5 +644,16 @@ jobs:
                 ;;
             esac
 
+            if [[ "$checked" -eq 0 ]]; then
+              echo "No runtime assertion executed for $file"
+              exit 1
+            fi
+            total=$((total + 1))
+            checks=$((checks + checked))
             rm -rf "$temp_dir"
           done < <(find . -type f -name '*.cs' -not -path './.git/*' | sort)
+          if [[ "$total" -ne 96 ]]; then
+            echo "Expected 96 standalone C# files; found $total"
+            exit 1
+          fi
+          echo "Verified $total C# files with $checks primary/regression assertions."

@@ -11,7 +11,7 @@ class GFG
             (char[])null, StringSplitOptions.RemoveEmptyEntries);
         int p = 0;
         int q = int.Parse(input[p++]);
-        maxPriorityQueue pq = new maxPriorityQueue();
+        MaxPriorityQueue pq = new MaxPriorityQueue();
         List<string> result = new List<string>();
         while (q-- > 0)
         {
@@ -29,7 +29,7 @@ class GFG
     }
 }
 
-class maxPriorityQueue
+class MaxPriorityQueue
 {
     private PriorityQueue<int, long> pq = new PriorityQueue<int, long>();
 
