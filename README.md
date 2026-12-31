@@ -19,8 +19,8 @@ The supplied screenshots identify **96 exact problems across 12 topics**. Work i
 | [OOP](OOP/README.md) | 12 | **12/12 added (11 provisional)** |
 | [Advanced Topics](Advanced%20Topics/README.md) | 5 | **5/5 added (4 provisional)** |
 | [DSA](DSA/README.md) | 15 | **15/15 added (4 provisional)** |
-| BigInteger | 4 | Pending |
-| **Total** | **96** | **92/96 added (20 explicitly provisional)** |
+| [BigInteger](BigInteger/README.md) | 4 | **4/4 added** |
+| **Total** | **96** | **96/96 files added (20 explicitly provisional)** |
 
 ## Coding standard
 
@@ -60,3 +60,9 @@ GitHub Actions compiles each standalone C# file separately and runs sample check
 - [Advanced Topics solutions](Advanced%20Topics/README.md)
 
 - [DSA solutions](DSA/README.md)
+
+- [BigInteger solutions](BigInteger/README.md)
+
+## Completion status
+
+All 96 screenshot entries across 12 folders now have a C# file. This is file coverage, not 96 confirmed GFG submissions. Twenty files are explicitly provisional; the exact C# track contracts still need review. Other files have matched problem statements or public mirrors, but live GFG judge signatures and acceptance remain unverified. See [verification backlog](VERIFICATION_BACKLOG.md).

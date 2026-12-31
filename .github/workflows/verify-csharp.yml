@@ -609,6 +609,32 @@ jobs:
                 check_extra $'Abc Xyz fghfg adas tuTY dsa' $'Abc adas dsa fghfg tuTY Xyz'
                 check_extra $'week GEEKS' $'GEEKS week'
                 ;;
+              "./BigInteger/BigIntegerMultiply.cs")
+                check_extra $'3 4' $'12'
+                check_extra $'8 2' $'16'
+                check_extra $'1000000000000000000000000000000 1000000000000000000000000000000' $'1000000000000000000000000000000000000000000000000000000000000'
+                check_extra $'0 999' $'0'
+                ;;
+              "./BigInteger/SumOfBigIntegers.cs")
+                check_extra $'3 4' $'7'
+                check_extra $'8 2' $'10'
+                check_extra $'1000000000000000000000000000000 1000000000000000000000000000000' $'2000000000000000000000000000000'
+                check_extra $'999999999999999999999999999999 1' $'1000000000000000000000000000000'
+                ;;
+              "./BigInteger/BigIntegerMod.cs")
+                check_extra $'3 4' $'1'
+                check_extra $'8 2' $'2'
+                check_extra $'7 1000000000000000000000000000000' $'1'
+                check_extra $'5 10' $'0'
+                ;;
+              "./BigInteger/FactorialsOfLarge.cs")
+                check_extra $'5' $'120'
+                check_extra $'10' $'3628800'
+                check_extra $'1' $'1'
+                check_extra $'0' $'1'
+                check_extra $'25' $'15511210043330985984000000'
+                check_extra $'100' $'93326215443944152681699238856266700490715968264381621468592963895217599993229915608941463976156518286253697920827223758251185210916864000000000000000000000000'
+                ;;
             esac
 
             rm -rf "$temp_dir"
